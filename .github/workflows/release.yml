@@ -1,0 +1,55 @@
+name: Firmware release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install Arm GNU Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends make gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi
+      - name: Build and verify firmware
+        run: |
+          arm-none-eabi-gcc --version
+          make
+          test -s build/programm.elf
+          test -s build/programm.bin
+          arm-none-eabi-objcopy -I ihex -O binary build/programm.hex build/roundtrip.bin
+          cmp build/programm.bin build/roundtrip.bin
+      - uses: actions/upload-artifact@v7
+        with:
+          name: stm32h723-firmware
+          if-no-files-found: error
+          path: |
+            build/programm.bin
+            build/programm.hex
+            build/programm.elf
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: stm32h723-firmware
+          path: dist
+      - uses: softprops/action-gh-release@v3
+        with:
+          name: STM32 NOR Firmware ${{ github.ref_name }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/programm.bin
+            dist/programm.hex
+            dist/programm.elf

@@ -1,0 +1,352 @@
+(footprint "SW_SPST_CK_KXT3"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "https://www.ckswitches.com/media/1465/kxt3.pdf")
+	(tags "Switch SPST KXT3")
+	(property "Reference" "REF**"
+		(at 0 2.895 90)
+		(layer "F.SilkS")
+		(uuid "c33b9a83-5792-44c6-a771-08eaa60b15cf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "RST"
+		(at -3.27 0 90)
+		(layer "F.SilkS")
+		(uuid "dabedc9e-0f4c-4bb6-acd5-515be0072621")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "271d83a2-a2ed-4149-b80d-3dfa077f44f3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Push button switch, generic, two pins"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ee850bb1-c662-4c71-87ac-7189ef8bc275")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.62 -1.12)
+		(end -1.62 -1.02)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "270ba9d1-f129-477b-b149-7473573b5b7a")
+	)
+	(fp_line
+		(start -1.62 -1.12)
+		(end 1.62 -1.12)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2a2fb17f-963f-413d-b0a8-8a592ed88a20")
+	)
+	(fp_line
+		(start -1.62 1.02)
+		(end -1.62 1.12)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "32758a25-d7f7-4eab-ac1c-cb56ea0e7aa8")
+	)
+	(fp_line
+		(start -1.62 1.12)
+		(end 1.62 1.12)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "74b2a205-87da-4439-a7c4-be12c73d483b")
+	)
+	(fp_line
+		(start 1.62 -1.12)
+		(end 1.62 -1.02)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "92c84638-4308-432a-9ca7-069cd0c41888")
+	)
+	(fp_line
+		(start 1.62 1.02)
+		(end 1.62 1.12)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "93fd9ccc-2bf9-4011-9fd9-71d92d6de890")
+	)
+	(fp_line
+		(start -2.15 -1.25)
+		(end -2.15 1.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "75777302-5be4-4a03-a719-16cc01bd3e8f")
+	)
+	(fp_line
+		(start -2.15 -1.25)
+		(end 2.15 -1.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ab1770e0-1f1e-4433-bb15-7d7e374b1127")
+	)
+	(fp_line
+		(start -2.15 1.25)
+		(end 2.15 1.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c8757213-0146-44d7-a82a-fc63ef17789f")
+	)
+	(fp_line
+		(start 2.15 -1.25)
+		(end 2.15 1.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6deda8a6-8ac1-466a-b8b6-f9500eee9608")
+	)
+	(fp_line
+		(start -1.75 -0.65)
+		(end -1.75 -0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "cb6c15e0-72d7-4be4-bd44-2a86d51de9ee")
+	)
+	(fp_line
+		(start -1.75 -0.4)
+		(end -1.5 -0.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6fe6c41d-7751-4cd6-810f-3204227a5203")
+	)
+	(fp_line
+		(start -1.75 0.4)
+		(end -1.75 0.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e6472cb3-27cc-4394-980a-b31c0ac716e3")
+	)
+	(fp_line
+		(start -1.75 0.65)
+		(end -1.5 0.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "eee879b4-3cf3-4563-af42-93024c082a80")
+	)
+	(fp_line
+		(start -1.5 -1)
+		(end 1.5 -1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6f9b4f8f-d10b-4eea-9bcb-6a822e206928")
+	)
+	(fp_line
+		(start -1.5 -0.65)
+		(end -1.75 -0.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b66a7ce2-4eed-4804-91a1-2ae1ab057a76")
+	)
+	(fp_line
+		(start -1.5 0.15)
+		(end -1.75 0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b447cebe-8f22-4320-967f-fed1db783910")
+	)
+	(fp_line
+		(start -1.5 1)
+		(end -1.5 -1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "57464dcd-4cba-4dba-a4ac-758ed40810ff")
+	)
+	(fp_line
+		(start 1.5 -1)
+		(end 1.5 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "00c6fc5b-fb85-4518-9ee9-8fec4c9bbba6")
+	)
+	(fp_line
+		(start 1.5 -0.65)
+		(end 1.75 -0.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b49aaa1f-dee6-43ff-9da1-001aad844f8a")
+	)
+	(fp_line
+		(start 1.5 0.15)
+		(end 1.75 0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "eb4287f8-b52c-4f64-aa09-367cd049b934")
+	)
+	(fp_line
+		(start 1.5 1)
+		(end -1.5 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "66bca15f-9fd1-4712-9116-0775e9c99647")
+	)
+	(fp_line
+		(start 1.75 -0.65)
+		(end 1.75 -0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5590c9f7-2942-446a-b495-36a24f83be0f")
+	)
+	(fp_line
+		(start 1.75 -0.4)
+		(end 1.5 -0.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2749d6b4-911b-479d-bee5-a7d04f9ea541")
+	)
+	(fp_line
+		(start 1.75 0.4)
+		(end 1.75 0.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "87b1ea9c-72ca-471d-9339-293b4908df88")
+	)
+	(fp_line
+		(start 1.75 0.65)
+		(end 1.5 0.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4ed1428a-eb89-4e47-91bf-baacd4e91dd6")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(uuid "eb276e7d-54a9-4b7e-9984-29508ea9ccea")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -1.625 0)
+		(size 0.55 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "dc1dd729-ce90-4d00-909e-81c584350eed")
+	)
+	(pad "2" smd rect
+		(at 1.625 0)
+		(size 0.55 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "37c970a2-4068-4f72-89fe-a20c3f56f526")
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPST_CK_KXT3.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

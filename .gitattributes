@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.drl text eol=lf
+*.gbr text eol=lf
