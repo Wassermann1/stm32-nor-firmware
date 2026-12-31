@@ -6,6 +6,7 @@ extern NOR_HandleTypeDef hnor1;
 #define NOR_ERASE_TIMEOUT 1200000U  /* HAL ticks, 20 minutes at 1 kHz */
 #define NOR_PROG_TIMEOUT 10U
 #define NOR_MASK_STATUS_DQ6 0x0040U
+#define NOR_MASK_STATUS_DQ5 0x0020U
 
 /* Command addresses are word indices. CDC offsets are bytes. */
 #define NOR_WORD(index) (((volatile uint16_t *)FSMC_NOR_BANK_ADDR)[(index)])
@@ -56,14 +57,44 @@ void ResetFlash(void)
     NOR_WORD(0) = 0x00F0U;
 }
 
+static HAL_StatusTypeDef WaitForErase(void)
+{
+    uint32_t start = HAL_GetTick();
+    do {
+        KickTheDog();
+        HAL_Delay(1);
+        uint16_t a = NOR_WORD(0);
+        uint16_t b = NOR_WORD(0);
+        if (!((a ^ b) & NOR_MASK_STATUS_DQ6)) return HAL_OK;
+        if (b & NOR_MASK_STATUS_DQ5) {
+            /* DQ5 may rise just as the array becomes readable. */
+            a = NOR_WORD(0);
+            b = NOR_WORD(0);
+            return ((a ^ b) & NOR_MASK_STATUS_DQ6) ? HAL_ERROR : HAL_OK;
+        }
+    } while (HAL_GetTick() - start < NOR_ERASE_TIMEOUT);
+    return HAL_TIMEOUT;
+}
+
 HAL_StatusTypeDef EraseChip(void)
 {
+    /* A low RY/BY# must not stall a status read past the IWDG period.
+     * Only change ASYNCWAIT while the bank is disabled. */
+    volatile uint32_t *control = &hnor1.Instance->BTCR[hnor1.Init.NSBank];
+    uint32_t saved = *control;
+    __DSB();
+    __FMC_NORSRAM_DISABLE(hnor1.Instance, hnor1.Init.NSBank);
+    *control = saved & ~FMC_ASYNCHRONOUS_WAIT_ENABLE;
+    __DSB();
     ResetFlash();
-    if (HAL_NOR_Erase_Chip(&hnor1, FSMC_NOR_BANK_ADDR) != HAL_OK) return HAL_ERROR;
-    HAL_NOR_StatusTypeDef result = HAL_NOR_GetStatus(&hnor1, FSMC_NOR_BANK_ADDR, NOR_ERASE_TIMEOUT);
+    HAL_StatusTypeDef result = HAL_NOR_Erase_Chip(&hnor1, FSMC_NOR_BANK_ADDR);
+    if (result == HAL_OK) result = WaitForErase();
     ResetFlash();
-    if (result == HAL_NOR_STATUS_TIMEOUT) return HAL_TIMEOUT;
-    return result == HAL_NOR_STATUS_SUCCESS ? HAL_OK : HAL_ERROR;
+    __DSB();
+    __FMC_NORSRAM_DISABLE(hnor1.Instance, hnor1.Init.NSBank);
+    *control = saved;
+    __DSB();
+    return result;
 }
 
 static HAL_StatusTypeDef ProgramWord(uint32_t offset, uint16_t data)
@@ -111,20 +142,4 @@ const char *ProgramBlock(uint32_t addr, const uint8_t *block, uint32_t len, NOR_
         }
     }
     return NULL;
-}
-
-
-void HAL_NOR_MspWait(NOR_HandleTypeDef *hnor, uint32_t Timeout)
-{
-    UNUSED(hnor);
-    uint32_t tickstart = HAL_GetTick();
-
-    /* FMC_NWAIT is active low on PC6 (programm.ioc). */
-    while (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_6) == GPIO_PIN_RESET)
-    {
-        KickTheDog();   // сторожевой таймер обновляется при КАЖДОМ опросе
-        if ((Timeout > 0) && (HAL_GetTick() - tickstart >= Timeout))
-            break;
-        HAL_Delay(1);
-    }
 }
